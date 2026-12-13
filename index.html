@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soubellivi — Moda e Estilo por R$ 99,90</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f7f5;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #616161;
+      --line: #e5e2dc;
+      --accent: #141414;
+      --accent-soft: #efefef;
+      --success: #186a3b;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top bar */
+    .topbar {
+      background: var(--ink);
+      color: #fff;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar strong { font-weight: 600; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      gap: 8px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #2b2b2b; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover { background: var(--accent-soft); }
+
+    .cart-badge {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Nav categories */
+    .nav-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(125deg, #161616 0%, #2c2a27 65%, #3f3a34 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #dedad2;
+      font-size: 15px;
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+
+    .hero-price-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .hero-price-box span { font-size: 13px; color: #d5d0c8; display: block; }
+    .hero-price-box strong { font-size: 38px; font-weight: 700; display: block; margin: 6px 0; }
+    .hero-price-box small { font-size: 12.5px; color: #c7c2b9; }
+
+    /* Trust strip */
+    .benefits {
+      max-width: 1240px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .benefit-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .benefit-item strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .benefit-item span { font-size: 12.5px; color: var(--muted); }
+
+    /* Sections */
+    section {
+      max-width: 1240px;
+      margin: 36px auto 0;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Catalog grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-thumb {
+      height: 210px;
+      background: #ece9e2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      text-align: center;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .card-code {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: #2b2b2b;
+      font-weight: 700;
+    }
+
+    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-cat { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 600; }
+    .card-title { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+    .card-desc { font-size: 13px; color: var(--muted); flex: 1; }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .price-fixed { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .price-note { font-size: 11.5px; color: var(--success); font-weight: 600; }
+
+    .size-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
+    /* Info & FAQ cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-box h3 { font-size: 16px; margin-bottom: 8px; }
+    .info-box p, .info-box li { font-size: 13.5px; color: var(--muted); }
+    .info-box ul { padding-left: 18px; display: grid; gap: 6px; margin-top: 6px; }
+
+    /* Drawer Cart */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.48);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 28px rgba(0,0,0,0.16);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12.5px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      width: 100%;
+    }
+
+    .drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      background: var(--ink);
+      color: #d5d0c8;
+      padding: 36px 20px;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    footer h4 { color: #fff; margin-bottom: 10px; font-size: 14px; }
+    footer ul { list-style: none; display: grid; gap: 6px; }
+
+    @media (max-width: 780px) {
+      .hero-card { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <strong>SOUBELLIVI</strong> — Tudo por <strong>R$ 99,90</strong> • Atendimento direto no WhatsApp <strong>(91) 98631-5565</strong>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">Soubellivi</a>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="Buscar camiseta, vestido, calça, conjunto..." aria-label="Buscar produtos" />
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="scrollToSection('politicas')">Trocas e Envio</button>
+        <button class="btn btn-primary" onclick="openCart()">
+          Carrinho <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Categorias">
+      <button class="chip active" data-cat="Todos">Todos os itens</button>
+      <button class="chip" data-cat="Feminino">Feminino</button>
+      <button class="chip" data-cat="Masculino">Masculino</button>
+      <button class="chip" data-cat="Conjuntos">Conjuntos</button>
+      <button class="chip" data-cat="Acessórios">Acessórios</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="hero-tag">Coleção Soubellivi • Preço Único</span>
+          <h1>Moda com presença, escolha simples e preço fixo.</h1>
+          <p>
+            Monte seu carrinho com tranquilidade, escolha tamanho e quantidade e finalize seu pedido
+            direto no WhatsApp com todas as informações organizadas.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="scrollToSection('catalogo')">Ver catálogo</button>
+            <button class="btn btn-primary" style="background:#fff; color:#141414; border-color:#fff;" onclick="openCart()">Finalizar no WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="hero-price-box">
+          <span>Qualquer peça do catálogo</span>
+          <strong>R$ 99,90</strong>
+          <small>Sem surpresa na tabela • Checkout direto via WhatsApp</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit-item">
+        <strong>Preço único de R$ 99,90</strong>
+        <span>Mesmo valor transparente em todos os produtos selecionados.</span>
+      </div>
+      <div class="benefit-item">
+        <strong>Pedido pronto para o WhatsApp</strong>
+        <span>Envio automático com itens, tamanhos, valores e dados do cliente.</span>
+      </div>
+      <div class="benefit-item">
+        <strong>Atendimento humano rápido</strong>
+        <span>Confirmação de estoque, frete e pagamento no (91) 98631-5565.</span>
+      </div>
+      <div class="benefit-item">
+        <strong>Guia de tamanhos e trocas</strong>
+        <span>Regras claras de atendimento antes e depois da compra.</span>
+      </div>
+    </div>
+
+    <section id="catalogo">
+      <div class="section-head">
+        <div>
+          <h2>Catálogo Soubellivi</h2>
+          <p id="resultCount">Exibindo produtos por R$ 99,90</p>
+        </div>
+        <select id="sortSelect" class="size-select" style="width:auto;" aria-label="Ordenar produtos">
+          <option value="featured">Ordenar: Destaques</option>
+          <option value="az">Nome: A a Z</option>
+          <option value="cat">Categoria</option>
+        </select>
+      </div>
+
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <section id="como-comprar">
+      <div class="section-head">
+        <div>
+          <h2>Como funciona a compra</h2>
+          <p>Simples, direto e sem etapas confusas</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>1. Escolha suas peças</h3>
+          <p>Filtre por categoria ou pesquise pelo nome da peça, selecione o tamanho e adicione ao carrinho (cada item custa R$ 99,90).</p>
+        </div>
+        <div class="info-box">
+          <h3>2. Preencha seus dados</h3>
+          <p>Informe seu nome, cidade/bairro ou CEP para envio, forma de pagamento preferida e observações importantes.</p>
+        </div>
+        <div class="info-box">
+          <h3>3. Envie no WhatsApp</h3>
+          <p>Ao clicar em finalizar, o WhatsApp abre com a mensagem completa do seu pedido para o número <strong>(91) 98631-5565</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="politicas">
+      <div class="section-head">
+        <div>
+          <h2>Trocas, devoluções, frete e dúvidas</h2>
+          <p>Transparência para comprar com segurança</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>Entrega e Frete</h3>
+          <ul>
+            <li>Envios combinados conforme região/CEP e modalidade disponível.</li>
+            <li>Prazo de separação e postagem informado na confirmação do WhatsApp.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Trocas e Devoluções</h3>
+          <ul>
+            <li>Solicitação pelo WhatsApp com o número/resumo do pedido.</li>
+            <li>Peça sem uso, com etiqueta e nas condições originais.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Dúvidas Frequentes</h3>
+          <ul>
+            <li><strong>Todos custam R$ 99,90?</strong> Sim, preço unitário fixo de R$ 99,90 por peça.</li>
+            <li><strong>Como pago?</strong> Você escolhe sua preferência no carrinho e combina os detalhes direto no WhatsApp.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="brand" style="color:#fff; font-size:22px; margin-bottom:8px;">Soubellivi</div>
+        <p>Moda contemporânea com preço único de R$ 99,90 e atendimento direto.</p>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          <li>WhatsApp: (91) 98631-5565</li>
+          <li>Finalização de pedidos via WhatsApp</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#como-comprar">Como comprar</a></li>
+          <li><a href="#politicas">Trocas e envio</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrinho Lateral -->
+  <div id="cartBackdrop" class="drawer-backdrop" onclick="handleBackdropClick(event)">
+    <aside class="drawer" aria-label="Carrinho de compras">
+      <div class="drawer-head">
+        <h3>Seu Carrinho</h3>
+        <button class="btn btn-outline" style="padding:6px 10px;" onclick="closeCart()">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cartItems"></div>
+
+        <hr style="border:none; border-top:1px solid var(--line); margin:4px 0;">
+
+        <h4 style="font-size:14px;">Informações do cliente para o pedido</h4>
+
+        <div class="form-group">
+          <label for="customerName">Nome completo *</label>
+          <input id="customerName" type="text" placeholder="Ex.: Ana Souza" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">Seu WhatsApp (opcional)</label>
+          <input id="customerPhone" type="tel" placeholder="Ex.: (91) 99999-9999" />
+        </div>
+
+        <div class="form-group">
+          <label for="customerAddress">Endereço / Bairro / CEP *</label>
+          <input id="customerAddress" type="text" placeholder="Rua, número, bairro, cidade - CEP" required />
+        </div>
+
+        <div class="form-group">
+          <label for="paymentMethod">Forma de pagamento preferida</label>
+          <select id="paymentMethod">
+            <option value="Pix">Pix</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+            <option value="Dinheiro / A combinar">Dinheiro / A combinar</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customerNotes">Observações (cor, tamanho extra, entrega)</label>
+          <textarea id="customerNotes" rows="2" placeholder="Alguma dúvida ou preferência?"></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <div class="total-line">
+          <span>Subtotal</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="checkoutWhatsApp()">
+          Finalizar compra no WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const FIXED_PRICE = 99.90;
+    const WHATSAPP_NUMBER = "5591986315565";
+
+    const products = [
+      { id: 1, code: "SB-01", name: "Vestido Midi Canelado Essencial", category: "Feminino", desc: "Modelagem ajustada confortável para o dia a dia ou eventos.", sizes: ["P", "M", "G", "GG"] },
+      { id: 2, code: "SB-02", name: "Camisa Social Alfaiataria Clean", category: "Feminino", desc: "Caimento estruturado, manga longa com punho clássico.", sizes: ["P", "M", "G"] },
+      { id: 3, code: "SB-03", name: "Camiseta Oversized Heavy Cotton", category: "Masculino", desc: "Malha encorpada com gola reforçada e corte urbano.", sizes: ["P", "M", "G", "GG"] },
+      { id: 4, code: "SB-04", name: "Calça Sarja Reta Urbana", category: "Masculino", desc: "Versátil, bolsos funcionais e costura reforçada.", sizes: ["38", "40", "42", "44", "46"] },
+      { id: 5, code: "SB-05", name: "Conjunto Alfaiataria Colete e Short", category: "Conjuntos", desc: "Conjunto coordenado moderno com acabamento limpo.", sizes: ["P", "M", "G"] },
+      { id: 6, code: "SB-06", name: "Conjunto Moletom Leve Casual", category: "Conjuntos", desc: "Blusa e calça confortáveis para meia-estação.", sizes: ["P", "M", "G", "GG"] },
+      { id: 7, code: "SB-07", name: "Bolsa Estruturada Tiracolo", category: "Acessórios", desc: "Tamanho prático para o dia a dia com alça ajustável.", sizes: ["Único"] },
+      { id: 8, code: "SB-08", name: "Cinto Couro Sintético Fivela Metálica", category: "Acessórios", desc: "Acabamento sóbrio que valoriza produções casuais ou sociais.", sizes: ["P/M", "G/GG"] }
+    ];
+
+    let state = {
+      category: "Todos",
+      search: "",
+      sort: "featured",
+      cart: []
+    };
+
+    const formatBRL = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function getFilteredProducts() {
+      let list = products.filter((p) => {
+        const matchCat = state.category === "Todos" || p.category === state.category;
+        const q = state.search.trim().toLowerCase();
+        const matchSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (state.sort === "az") {
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+      } else if (state.sort === "cat") {
+        list = [...list].sort((a, b) => a.category.localeCompare(b.category));
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = getFilteredProducts();
+      document.getElementById("resultCount").textContent =
+        `${list.length} ${list.length === 1 ? "produto encontrado" : "produtos encontrados"} • Todos por ${formatBRL(FIXED_PRICE)}`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="info-box" style="grid-column:1/-1;"><h3>Nenhum produto encontrado</h3><p>Tente outro termo na busca ou selecione "Todos os itens".</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => `
+        <article class="card">
+          <div>
+            <div class="card-thumb">
+              <span class="card-badge">${p.category}</span>
+              <div class="card-code">SOUBELLIVI<br><span style="font-size:12px; font-family:Inter; font-weight:500; color:#616161;">${p.code}</span></div>
+            </div>
+            <div class="card-body">
+              <span class="card-cat">${p.category}</span>
+              <h3 class="card-title">${p.name}</h3>
+              <p class="card-desc">${p.desc}</p>
+              <div class="price-row">
+                <span class="price-fixed">${formatBRL(FIXED_PRICE)}</span>
+                <span class="price-note">Preço único</span>
+              </div>
+              <select id="size-${p.id}" class="size-select" aria-label="Tamanho de ${p.name}">
+                ${p.sizes.map((s) => `<option value="${s}">Tamanho: ${s}</option>`).join("")}
+              </select>
+              <div class="card-actions">
+                <button class="btn btn-primary" onclick="addToCart(${p.id})">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(productId) {
+      const prod = products.find((p) => p.id === productId);
+      const sizeEl = document.getElementById(`size-${productId}`);
+      const size = sizeEl ? sizeEl.value : "Único";
+
+      const existing = state.cart.find((item) => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, code: prod.code, name: prod.name, size, price: FIXED_PRICE, qty: 1 });
+      }
+      renderCart();
+      openCart();
+    }
+
+    function updateQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const totalItems = state.cart.reduce((acc, i) => acc + i.qty, 0);
+      const subtotal = totalItems * FIXED_PRICE;
+
+      document.getElementById("cartCount").textContent = totalItems;
+      document.getElementById("cartTotal").textContent = formatBRL(subtotal);
+
+      if (!state.cart.length) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:13.5px;">Seu carrinho está vazio. Adicione uma peça de R$ 99,90 para começar.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:600; font-size:14px;">${item.name}</div>
+            <div style="font-size:12px; color:var(--muted);">Tam: ${item.size} • ${formatBRL(item.price)} un.</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+            <span style="min-width:18px; text-align:center; font-size:13px; font-weight:600;">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkoutWhatsApp() {
+      if (!state.cart.length) {
+        alert("Adicione pelo menos um item ao carrinho antes de finalizar.");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const payment = document.getElementById("paymentMethod").value;
+      const notes = document.getElementById("customerNotes").value.trim();
+
+      if (!name || !address) {
+        alert("Por favor, preencha seu nome e endereço/CEP para enviar o pedido.");
+        return;
+      }
+
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalValue = formatBRL(totalQty * FIXED_PRICE);
+
+      const itemsText = state.cart.map((i, idx) =>
+        `${idx + 1}. ${i.name} (${i.code}) — Tam: ${i.size} | Qtd: ${i.qty}x | ${formatBRL(i.qty * FIXED_PRICE)}`
+      ).join("\n");
+
+      const message = [
+        "*NOVO PEDIDO — SOUBELLIVI*",
+        "",
+        "*Itens escolhidos:*",
+        itemsText,
+        "",
+        `*Quantidade total:* ${totalQty} ${totalQty === 1 ? "peça" : "peças"}`,
+        `*Subtotal (R$ 99,90/un.):* ${totalValue}`,
+        "",
+        "*Dados do cliente:*",
+        `• Nome: ${name}`,
+        phone ? `• WhatsApp do cliente: ${phone}` : "• WhatsApp do cliente: Não informado",
+        `• Endereço/CEP: ${address}`,
+        `• Pagamento: ${payment}`,
+        notes ? `• Observações: ${notes}` : "• Observações: Nenhuma"
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openCart() { document.getElementById("cartBackdrop").classList.add("open"); }
+    function closeCart() { document.getElementById("cartBackdrop").classList.remove("open"); }
+    function handleBackdropClick(e) { if (e.target.id === "cartBackdrop") closeCart(); }
+    function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.category = chip.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
